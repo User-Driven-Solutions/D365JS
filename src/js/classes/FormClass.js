@@ -13,7 +13,7 @@ export default class FormClass extends ContextClass
                           this.formContext = formContext;
                       }
                   }
-              ).bind(this)
+              )
       )
   }
 }
