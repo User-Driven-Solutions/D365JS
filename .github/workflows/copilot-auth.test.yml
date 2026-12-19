@@ -1,0 +1,27 @@
+name: Copilot Auth Test
+
+on:
+  push:
+    branches:
+      - diagnostic/copilot-auth
+    paths:
+      - .github/workflows/copilot-auth-test.yml
+
+permissions: {}
+
+jobs:
+  test-auth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Install Copilot CLI
+        run: npm install -g @github/copilot@1.0.115
+
+      - name: Test inference
+        env:
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+        run: copilot -p "Reply only with OK"
