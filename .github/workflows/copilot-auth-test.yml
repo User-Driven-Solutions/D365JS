@@ -19,7 +19,7 @@ jobs:
           node-version: '24'
 
       - name: Install Copilot CLI
-        run: npm install -g @github/copilot@1.0.115
+        run: npm install -g @github/copilot@1.0.129
 
       - name: Test inference
         env:
